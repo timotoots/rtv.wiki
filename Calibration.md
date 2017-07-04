@@ -1,3 +1,7 @@
+# Physical calibration
+
+Before doing the software calibration you should ensure that the cameras are aligned as well as possible. This is what you do with the triangle calibration pattern - make the triangle tops aligned.
+
 # Software calibration
 
 Calibration must be done for each camera and for each stereo pair. Calibration consists of capture phase, where calibration images are recorded, and calibration phase, where camera parameters are estimated from the calibration images. For stereo calibration the distance and rotation between cameras is estimated.
@@ -64,4 +68,26 @@ Calibration prints out RMS and camera_matrix. RMS should be below 0.2. Camera ma
 
 ### Stereo calibration
 
-For stereo check the stereo_trans_matrix, which contains distance between two cameras along all three axes. It should be something like [-100 0 0], meaning that 100mm between cameras along x axis and zeros along y,z axes. "distance between cameras on a common plane" shows basically the same thing and should be also around 100.
+In stereo calibration output check the stereo_trans_matrix, which contains distance between two cameras along all three axes. It should be something like [-100 0 0], meaning that 100mm between cameras along x axis and zeros along y,z axes. "distance between cameras on a common plane" shows almost the same thing and should be also around 100.
+
+# Camera location and angle
+
+## Measure camera location
+
+Ensure that the camera location measurements match, in particular that `--camera_x`, `--camera_y` and `--camera_z` are correct in `rtv1_stereo.sh`, `rtv2_stereo.sh` and `rtv3_stereo.sh`. Nice thing is that these can be measured and don't need to be tuned.
+
+## Tune camera angle
+
+Make sure that face on the screen matches with the reflection:
+ * If the face is higher than reflection, increase `--camera_anglex`, if lower then decrease.
+ * If face is constantly shifted to the right, increase `--camera_angley`, if left then decrease.
+ * If face is higher on left and lower on right, increase? `--camera_anglez`, if opposite then decrease?. (This rarely happens.)
+
+You can get initial esimates from `rtv?_stereo.sh` files.
+
+# Troubleshooting
+
+If after doing all this the face is still shifted towards the center of screen, then your only hope is doing everything again:
+ 1. Make sure the cameras are physically aligned as well as possible.
+ 2. Try to cover more screen and more distances and more angles with calibration pattern.
+ 3. Make sure that stereo calibration outputs distance between cameras that is as close as possible to 100.
